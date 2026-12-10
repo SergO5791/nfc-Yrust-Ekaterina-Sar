@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Моя визитка | МАГИЯ 3D ПЕЧАТИ</title>
+    <title>Визитка | Екатерина Костырева</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            /* Изменен фон на темно-зеленый */
+            background: linear-gradient(135deg, #0b1f13 0%, #05120a 100%);
             min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px;
         }
         .card {
@@ -19,13 +20,16 @@
         .avatar {
             width: 120px; height: 120px; border-radius: 60px; margin: 0 auto 20px;
             display: flex; align-items: center; justify-content: center;
-            background-image: linear-gradient(145deg, #e94560, #533483);
+            /* Зеленоватый градиент для аватарки */
+            background-image: linear-gradient(145deg, #81c784, #2e7d32);
             box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3); overflow: hidden;
         }
         .avatar img { width: 100%; height: 100%; object-fit: cover; }
         
-        h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; color: #e94560; }
-        .title { font-size: 26px; color: #e94560; font-weight: 700; margin-bottom: 24px; letter-spacing: 0.5px; }
+        /* Заголовки теперь зеленые */
+        h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; color: #2e7d32; }
+        .title { font-size: 16px; color: #2e7d32; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.5px; }
+        .address { font-size: 14px; color: #64748b; margin-bottom: 24px; }
         
         .contact-item {
             display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -34,13 +38,15 @@
         }
         .contact-item:active { background: #e2e8f0; transform: scale(0.97); }
         .icon { font-size: 22px; min-width: 32px; }
+        
         .save-btn {
-            background: linear-gradient(135deg, #e94560, #533483); border: none; width: 100%;
+            /* Золотисто-зеленый градиент */
+            background: linear-gradient(135deg, #d4af37, #2e7d32); border: none; width: 100%;
             padding: 18px 20px; border-radius: 60px; color: white; font-size: 18px; font-weight: 700;
             margin-top: 24px; display: flex; align-items: center; justify-content: center; gap: 12px;
-            cursor: pointer; transition: all 0.2s; box-shadow: 0 10px 20px -5px rgba(233,69,96,0.4);
+            cursor: pointer; transition: all 0.2s; box-shadow: 0 10px 20px -5px rgba(46,125,50,0.4);
         }
-        .save-btn:active { transform: scale(0.97); box-shadow: 0 4px 12px rgba(233,69,96,0.4); }
+        .save-btn:active { transform: scale(0.97); box-shadow: 0 4px 12px rgba(46,125,50,0.4); }
         .footer { font-size: 12px; color: #94a3b8; margin-top: 24px; }
         a { text-decoration: none; }
     </style>
@@ -48,30 +54,31 @@
 <body>
     <div class="card">
         <div class="avatar">
-            <img src="logo.jpg" alt="Логотип МАГИЯ 3D">
+            <img src="logo.jpg" alt="Логотип">
         </div>
 
-        <h1>МАГИЯ 3D</h1>
-        <div class="title">ПЕЧАТИ</div>
+        <h1>Екатерина Костырева</h1>
+        <div class="title">Руководитель юридической компании "Лексоника"</div>
+        <div class="address">г. Саратов, ул. Вольская, 29 офис 245</div>
 
-        <a href="tel:+79616455434" class="contact-item">
+        <a href="tel:+79658835538" class="contact-item">
             <span class="icon">📞</span>
-            <span>+7 (961) 645-54-34</span>
+            <span>+7 (965) 883-55-38</span>
         </a>
 
-        <a href="https://max.ru/join/VKp721PVuv-LOPDPk0Bs2kHs-VNjmbGYAMB0YvyD400" class="contact-item" target="_blank">
-            <span class="icon">📩</span>
-            <span>Написать в MAX</span>
+        <a href="mailto:lexonika@bk.ru" class="contact-item">
+            <span class="icon">✉️</span>
+            <span>lexonika@bk.ru</span>
         </a>
 
-        <a href="https://wa.me/message/QQ2L5R7FMKDEO1" class="contact-item" target="_blank">
-            <span class="icon">💬</span>
-            <span>WhatsApp</span>
+        <a href="https://vk.ru/club242531002" class="contact-item" target="_blank">
+            <span class="icon">🌐</span>
+            <span>ВКонтакте</span>
         </a>
 
-        <a href="https://www.instagram.com/marinazemlyankuna" class="contact-item" target="_blank">
-            <span class="icon">📸</span>
-            <span>Instagram</span>
+        <a href="https://t.me/znakomyyurist" class="contact-item" target="_blank">
+            <span class="icon">✈️</span>
+            <span>Telegram</span>
         </a>
 
         <button class="save-btn" id="saveContactBtn">
@@ -84,16 +91,17 @@
 
     <script>
         const contactData = {
-            fullName: "МАГИЯ 3D\nПЕЧАТИ", 
-            firstName: "МАГИЯ 3D",
-            lastName: "ПЕЧАТИ",
-            phone: "+79616455434",
+            fullName: "Екатерина Костырева", 
+            firstName: "Екатерина",
+            lastName: "Костырева",
+            org: "Юридическая компания «Лексоника»",
+            phone: "+79658835538",
+            email: "lexonika@bk.ru",
             // Ссылки
-            websiteMax: "https://max.ru/join/VKp721PVuv-LOPDPk0Bs2kHs-VNjmbGYAMB0YvyD400",
-            websiteWhatsApp: "https://wa.me/message/QQ2L5R7FMKDEO1",
-            websiteInstagram: "https://www.instagram.com/marinazemlyankuna",
+            websiteVK: "https://vk.ru/club242531002",
+            websiteTelegram: "https://t.me/znakomyyurist",
             // Примечания с заголовками
-            note: "Создаём уют и настроение с помощью 3D-печати. Делаем выразительные фигурки, праздничный декор, светильники, брелоки-кликеры, аксессуары и полезные мелочи, которых точно нет в обычном магазине.\n\nНАШ MAX:\nhttps://max.ru/join/VKp721PVuv-LOPDPk0Bs2kHs-VNjmbGYAMB0YvyD400\n\nНАШ WHATSAPP:\nhttps://wa.me/message/QQ2L5R7FMKDEO1\n\nНАШ INSTAGRAM:\nhttps://www.instagram.com/marinazemlyankuna",
+            note: "Руководитель юридической компании «Лексоника».\nАдрес: г. Саратов, ул. Вольская, 29 офис 245\n\nНАШ ВКОНТАКТЕ:\nhttps://vk.ru/club242531002\n\nНАШ TELEGRAM:\nhttps://t.me/znakomyyurist\n\nПОЧТА:\nlexonika@bk.ru",
             photoUrl: "logo.jpg"
         };
 
@@ -119,11 +127,12 @@
                 "VERSION:3.0",
                 `N:${contactData.lastName};${contactData.firstName};;;`,
                 `FN:${contactData.fullName}`, 
+                `ORG:${contactData.org}`,
                 `TEL;TYPE=CELL,VOICE:${contactData.phone}`,
-                // Добавляем названия в поля URL, чтобы телефон показывал их
-                `URL;TYPE=НАШ MAX:${contactData.websiteMax}`,
-                `URL;TYPE=НАШ WHATSAPP:${contactData.websiteWhatsApp}`,
-                `URL;TYPE=НАШ INSTAGRAM:${contactData.websiteInstagram}`,
+                `EMAIL;TYPE=WORK,INTERNET:${contactData.email}`,
+                `ADR;TYPE=WORK:;;г. Саратов, ул. Вольская, 29 офис 245;;;;`,
+                `URL;TYPE=ВКонтакте:${contactData.websiteVK}`,
+                `URL;TYPE=Telegram:${contactData.websiteTelegram}`,
                 `NOTE:${contactData.note}`
             ];
 
@@ -150,7 +159,7 @@
                 
                 const a = document.createElement("a");
                 a.href = url;
-                a.download = "Магия_3D.vcf";
+                a.download = "Екатерина_Костырева.vcf";
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
