@@ -8,7 +8,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            /* Изменен фон на темно-зеленый */
+            /* Темно-зеленый фон оставил, как вы просили ранее */
             background: linear-gradient(135deg, #0b1f13 0%, #05120a 100%);
             min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px;
         }
@@ -18,15 +18,18 @@
             text-align: center; backdrop-filter: blur(2px);
         }
         .avatar {
-            width: 120px; height: 120px; border-radius: 60px; margin: 0 auto 20px;
+            width: 140px; height: 140px; border-radius: 70px; margin: 0 auto 20px;
             display: flex; align-items: center; justify-content: center;
-            /* Зеленоватый градиент для аватарки */
-            background-image: linear-gradient(145deg, #81c784, #2e7d32);
+            /* Убрал старый градиент, поставил бордовый фон на случай, если фото не прогрузится */
+            background-color: #4a0b13; 
             box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3); overflow: hidden;
+            border: 2px solid #d4af37; /* Золотая окантовка для красоты */
         }
-        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .avatar img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            object-position: center; /* Центрируем картинку */
+        }
         
-        /* Заголовки теперь зеленые */
         h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; color: #2e7d32; }
         .title { font-size: 16px; color: #2e7d32; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.5px; }
         .address { font-size: 14px; color: #64748b; margin-bottom: 24px; }
@@ -40,13 +43,15 @@
         .icon { font-size: 22px; min-width: 32px; }
         
         .save-btn {
-            /* Золотисто-зеленый градиент */
-            background: linear-gradient(135deg, #d4af37, #2e7d32); border: none; width: 100%;
+            /* НОВЫЙ ЗОЛОТИСТО-БОРДОВЫЙ ГРАДИЕНТ */
+            background: linear-gradient(135deg, #d4af37, #800020); 
+            border: none; width: 100%;
             padding: 18px 20px; border-radius: 60px; color: white; font-size: 18px; font-weight: 700;
             margin-top: 24px; display: flex; align-items: center; justify-content: center; gap: 12px;
-            cursor: pointer; transition: all 0.2s; box-shadow: 0 10px 20px -5px rgba(46,125,50,0.4);
+            cursor: pointer; transition: all 0.2s; 
+            box-shadow: 0 10px 20px -5px rgba(128, 0, 32, 0.4); /* Тень под цвет бордо */
         }
-        .save-btn:active { transform: scale(0.97); box-shadow: 0 4px 12px rgba(46,125,50,0.4); }
+        .save-btn:active { transform: scale(0.97); box-shadow: 0 4px 12px rgba(128, 0, 32, 0.4); }
         .footer { font-size: 12px; color: #94a3b8; margin-top: 24px; }
         a { text-decoration: none; }
     </style>
@@ -54,7 +59,8 @@
 <body>
     <div class="card">
         <div class="avatar">
-            <img src="logo.jpg" alt="Логотип">
+            <!-- Если картинка называется logo.png, измените здесь на logo.png -->
+            <img src="logo.jpg" alt="Логотип Лексоника">
         </div>
 
         <h1>Екатерина Костырева</h1>
@@ -97,12 +103,11 @@
             org: "Юридическая компания «Лексоника»",
             phone: "+79658835538",
             email: "lexonika@bk.ru",
-            // Ссылки
             websiteVK: "https://vk.ru/club242531002",
             websiteTelegram: "https://t.me/znakomyyurist",
-            // Примечания с заголовками
             note: "Руководитель юридической компании «Лексоника».\nАдрес: г. Саратов, ул. Вольская, 29 офис 245\n\nНАШ ВКОНТАКТЕ:\nhttps://vk.ru/club242531002\n\nНАШ TELEGRAM:\nhttps://t.me/znakomyyurist\n\nПОЧТА:\nlexonika@bk.ru",
-            photoUrl: "logo.jpg"
+            // Имя файла картинки для сохранения в контакт
+            photoUrl: "logo.jpg" 
         };
 
         async function getBase64Image(url) {
