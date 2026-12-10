@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Моя визитка | МАГИЯ 3D ПЕЧАТИ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px;
+        }
+        .card {
+            background: rgba(255,255,255,0.95); border-radius: 48px; max-width: 400px; width: 100%;
+            padding: 32px 24px 40px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            text-align: center; backdrop-filter: blur(2px);
+        }
+        .avatar {
+            width: 120px; height: 120px; border-radius: 60px; margin: 0 auto 20px;
+            display: flex; align-items: center; justify-content: center;
+            background-image: linear-gradient(145deg, #e94560, #533483);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3); overflow: hidden;
+        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        
+        h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; color: #e94560; }
+        .title { font-size: 26px; color: #e94560; font-weight: 700; margin-bottom: 24px; letter-spacing: 0.5px; }
+        
+        .contact-item {
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            background: #f8fafc; padding: 14px 20px; border-radius: 60px; margin-bottom: 12px;
+            text-decoration: none; color: #1e293b; font-weight: 500; transition: all 0.2s ease;
+        }
+        .contact-item:active { background: #e2e8f0; transform: scale(0.97); }
+        .icon { font-size: 22px; min-width: 32px; }
+        .save-btn {
+            background: linear-gradient(135deg, #e94560, #533483); border: none; width: 100%;
+            padding: 18px 20px; border-radius: 60px; color: white; font-size: 18px; font-weight: 700;
+            margin-top: 24px; display: flex; align-items: center; justify-content: center; gap: 12px;
+            cursor: pointer; transition: all 0.2s; box-shadow: 0 10px 20px -5px rgba(233,69,96,0.4);
+        }
+        .save-btn:active { transform: scale(0.97); box-shadow: 0 4px 12px rgba(233,69,96,0.4); }
+        .footer { font-size: 12px; color: #94a3b8; margin-top: 24px; }
+        a { text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="avatar">
+            <img src="logo.jpg" alt="Логотип МАГИЯ 3D">
+        </div>
+
+        <h1>МАГИЯ 3D</h1>
+        <div class="title">ПЕЧАТИ</div>
+
+        <a href="tel:+79616455434" class="contact-item">
+            <span class="icon">📞</span>
+            <span>+7 (961) 645-54-34</span>
+        </a>
+
+        <a href="https://max.ru/join/VKp721PVuv-LOPDPk0Bs2kHs-VNjmbGYAMB0YvyD400" class="contact-item" target="_blank">
+            <span class="icon">📩</span>
+            <span>Написать в MAX</span>
+        </a>
+
+        <a href="https://wa.me/message/QQ2L5R7FMKDEO1" class="contact-item" target="_blank">
+            <span class="icon">💬</span>
+            <span>WhatsApp</span>
+        </a>
+
+        <a href="https://www.instagram.com/marinazemlyankuna" class="contact-item" target="_blank">
+            <span class="icon">📸</span>
+            <span>Instagram</span>
+        </a>
+
+        <button class="save-btn" id="saveContactBtn">
+            <span>📇</span> Сохранить в адресную книгу
+        </button>
+        <div class="footer">
+            Нажмите кнопку → разрешите добавление контакта
+        </div>
+    </div>
+
+    <script>
+        const contactData = {
+            fullName: "МАГИЯ 3D\nПЕЧАТИ", 
+            firstName: "МАГИЯ 3D",
+            lastName: "ПЕЧАТИ",
+            phone: "+79616455434",
+            // Ссылки
+            websiteMax: "https://max.ru/join/VKp721PVuv-LOPDPk0Bs2kHs-VNjmbGYAMB0YvyD400",
+            websiteWhatsApp: "https://wa.me/message/QQ2L5R7FMKDEO1",
+            websiteInstagram: "https://www.instagram.com/marinazemlyankuna",
+            // Примечания с заголовками
+            note: "Создаём уют и настроение с помощью 3D-печати. Делаем выразительные фигурки, праздничный декор, светильники, брелоки-кликеры, аксессуары и полезные мелочи, которых точно нет в обычном магазине.\n\nНАШ MAX:\nhttps://max.ru/join/VKp721PVuv-LOPDPk0Bs2kHs-VNjmbGYAMB0YvyD400\n\nНАШ WHATSAPP:\nhttps://wa.me/message/QQ2L5R7FMKDEO1\n\nНАШ INSTAGRAM:\nhttps://www.instagram.com/marinazemlyankuna",
+            photoUrl: "logo.jpg"
+        };
+
+        async function getBase64Image(url) {
+            try {
+                const response = await fetch(url);
+                const blob = await response.blob();
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onloadend = () => resolve(reader.result.split(',')[1]);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(blob);
+                });
+            } catch (error) {
+                console.error("Ошибка загрузки фото:", error);
+                return null;
+            }
+        }
+
+        function generateVCard(base64Photo) {
+            let vcard = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                `N:${contactData.lastName};${contactData.firstName};;;`,
+                `FN:${contactData.fullName}`, 
+                `TEL;TYPE=CELL,VOICE:${contactData.phone}`,
+                // Добавляем названия в поля URL, чтобы телефон показывал их
+                `URL;TYPE=НАШ MAX:${contactData.websiteMax}`,
+                `URL;TYPE=НАШ WHATSAPP:${contactData.websiteWhatsApp}`,
+                `URL;TYPE=НАШ INSTAGRAM:${contactData.websiteInstagram}`,
+                `NOTE:${contactData.note}`
+            ];
+
+            if (base64Photo) {
+                vcard.push(`PHOTO;ENCODING=b;TYPE=JPEG:${base64Photo}`);
+            }
+
+            vcard.push("END:VCARD");
+            return vcard.join("\r\n");
+        }
+
+        document.getElementById("saveContactBtn").addEventListener("click", async function() {
+            const btn = this;
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = "⏳ Подготовка...";
+            btn.disabled = true;
+
+            try {
+                const base64Image = await getBase64Image(contactData.photoUrl);
+                const vcardString = generateVCard(base64Image);
+                const blob = new Blob([vcardString], { type: "text/vcard;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "Магия_3D.vcf";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                setTimeout(() => {
+                    alert("Карточка контакта создана! Откройте скачанный файл, чтобы сохранить контакт.");
+                }, 100);
+            } catch (error) {
+                alert("Ошибка при создании контакта. Попробуйте еще раз.");
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
