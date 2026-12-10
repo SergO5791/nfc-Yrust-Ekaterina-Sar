@@ -31,26 +31,33 @@
         }
         .avatar img { 
             width: 100%; height: 100%; object-fit: cover; 
-            object-position: center; /* Картинка выровнена по центру */
+            object-position: center; 
         }
         
         h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; color: #6b1520; }
-        .title { font-size: 15px; color: #6b1520; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.5px; }
-        .address { font-size: 14px; color: #64748b; margin-bottom: 24px; }
+        .title { font-size: 15px; color: #6b1520; font-weight: 600; margin-bottom: 24px; letter-spacing: 0.5px; }
         
+        /* Обновленный стиль кнопок как на скриншоте */
         .contact-item {
-            display: flex; align-items: center; justify-content: center; gap: 12px;
-            background: #f8fafc; padding: 14px 20px; border-radius: 60px; margin-bottom: 12px;
-            text-decoration: none; color: #1e293b; font-weight: 500; transition: all 0.2s ease;
+            display: flex; align-items: center; justify-content: flex-start; gap: 16px;
+            background: #f8fafc; padding: 12px 16px; border-radius: 60px; margin-bottom: 12px;
+            text-decoration: none; transition: all 0.2s ease;
+            border: 1px solid #e2e8f0;
         }
-        .contact-item:active { background: #e2e8f0; transform: scale(0.97); }
+        .contact-item:active { background: #e2e8f0; transform: scale(0.98); }
         
-        .icon { 
-            width: 24px; height: 24px; 
+        /* Круглые цветные иконки */
+        .icon-circle {
+            width: 44px; height: 44px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            color: #475569;
+            flex-shrink: 0;
         }
-        .icon svg { width: 100%; height: 100%; fill: currentColor; }
+        .icon-circle svg { width: 22px; height: 22px; fill: #fff; }
+        
+        /* Текст внутри кнопки */
+        .contact-info { display: flex; flex-direction: column; align-items: flex-start; text-align: left;}
+        .contact-label { font-size: 12px; color: #64748b; margin-bottom: 2px; }
+        .contact-value { font-size: 16px; color: #1e293b; font-weight: 600; }
         
         .save-btn {
             background: linear-gradient(135deg, #d4af37, #800020); 
@@ -73,30 +80,60 @@
 
         <h1>Екатерина Костырева</h1>
         <div class="title">Руководитель юридической<br>компании "Лексоника"</div>
-        <div class="address">г. Саратов, ул. Вольская, 29 офис 245</div>
 
+        <!-- Кнопка Позвонить -->
         <a href="tel:+79658835538" class="contact-item">
-            <span class="icon">📞</span>
-            <span>+7 (965) 883-55-38</span>
+            <div class="icon-circle" style="background-color: #ef4444;">
+                <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.03 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+            </div>
+            <div class="contact-info">
+                <span class="contact-label">Позвонить</span>
+                <span class="contact-value">+7 (965) 883-55-38</span>
+            </div>
         </a>
 
+        <!-- Кнопка Почта -->
         <a href="mailto:lexonika@bk.ru" class="contact-item">
-            <span class="icon">✉️</span>
-            <span>lexonika@bk.ru</span>
+            <div class="icon-circle" style="background-color: #3b82f6;">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div class="contact-info">
+                <span class="contact-label">Написать</span>
+                <span class="contact-value">lexonika@bk.ru</span>
+            </div>
         </a>
 
+        <!-- Кнопка ВКонтакте -->
         <a href="https://vk.ru/club242531002" class="contact-item" target="_blank">
-            <span class="icon">
+            <div class="icon-circle" style="background-color: #0077FF;">
                 <svg viewBox="0 0 24 24"><path d="M13.162 18.994c.609 0 1.12-.224 1.45-.67.293-.397.445-1.027.445-1.897v-.819c0-.354.118-.613.35-.777.235-.164.505-.196.811-.088.837.296 1.643 1.031 2.42 2.206.277.421.535.729.776.924.24.195.558.292.954.292h2.286c.43 0 .729-.148.896-.442.168-.294.147-.698-.063-1.212-.303-.775-.778-1.59-1.424-2.447-.647-.856-1.28-1.54-1.9-2.052l-.252-.22c-.21-.177-.262-.38-.158-.61.104-.229.363-.56.776-.991.585-.612 1.02-1.16 1.305-1.645.285-.485.428-.881.428-1.19 0-.309-.104-.535-.314-.678-.21-.143-.523-.214-.94-.214h-2.286c-.349 0-.643.095-.882.284-.239.19-.402.442-.49.757-.243.82-.56 1.526-.953 2.118-.393.592-.788 1.043-1.185 1.353-.397.31-.739.465-1.026.465-.158 0-.292-.043-.402-.129-.11-.086-.165-.263-.165-.532v-3.815c0-.344-.104-.61-.314-.797-.21-.187-.49-.28-.838-.28h-2.286c-.35 0-.625.084-.825.252-.201.168-.301.369-.301.602 0 .234.088.449.265.645.176.196.264.493.264.891v1.394c0 .472-.058.774-.174.907-.115.133-.293.2-.532.2-.397 0-.828-.233-1.292-.699-.465-.466-.897-1.073-1.297-1.82-.4-.748-.722-1.543-.966-2.386-.104-.354-.264-.605-.479-.754-.216-.148-.527-.222-.934-.222H2.12c-.35 0-.635.11-.855.33-.22.22-.33.498-.33.834 0 .385.13.882.393 1.49.262.608.629 1.258 1.1 1.949.47.692 1.026 1.39 1.667 2.096.64.706 1.31 1.334 2.007 1.883 1.437 1.126 3.05 1.689 4.84 1.689h1.32z"/></svg>
-            </span>
-            <span>ВКонтакте</span>
+            </div>
+            <div class="contact-info">
+                <span class="contact-label">Соцсеть</span>
+                <span class="contact-value">ВКонтакте</span>
+            </div>
         </a>
 
+        <!-- Кнопка Телеграм -->
         <a href="https://t.me/znakomyyurist" class="contact-item" target="_blank">
-            <span class="icon">
+            <div class="icon-circle" style="background-color: #24A1DE;">
                 <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-            </span>
-            <span>Telegram</span>
+            </div>
+            <div class="contact-info">
+                <span class="contact-label">Мессенджер</span>
+                <span class="contact-value">Telegram</span>
+            </div>
+        </a>
+
+        <!-- Кнопка Адрес (новая) -->
+        <a href="https://yandex.ru/maps/?text=г. Саратов, ул. Вольская, 29" class="contact-item" target="_blank">
+            <div class="icon-circle" style="background-color: #eab308;">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div class="contact-info">
+                <span class="contact-label">Наш адрес</span>
+                <span class="contact-value">ул. Вольская, 29 офис 245</span>
+            </div>
         </a>
 
         <button class="save-btn" id="saveContactBtn">
@@ -117,6 +154,7 @@
             email: "lexonika@bk.ru",
             websiteVK: "https://vk.ru/club242531002",
             websiteTelegram: "https://t.me/znakomyyurist",
+            address: "г. Саратов, ул. Вольская, 29 офис 245",
             note: "Руководитель юридической компании «Лексоника».\nАдрес: г. Саратов, ул. Вольская, 29 офис 245\n\nНАШ ВКОНТАКТЕ:\nhttps://vk.ru/club242531002\n\nНАШ TELEGRAM:\nhttps://t.me/znakomyyurist\n\nПОЧТА:\nlexonika@bk.ru",
             photoUrl: "logo.jpg" 
         };
@@ -146,7 +184,7 @@
                 `ORG:${contactData.org}`,
                 `TEL;TYPE=CELL,VOICE:${contactData.phone}`,
                 `EMAIL;TYPE=WORK,INTERNET:${contactData.email}`,
-                `ADR;TYPE=WORK:;;г. Саратов, ул. Вольская, 29 офис 245;;;;`,
+                `ADR;TYPE=WORK:;;${contactData.address};;;;`,
                 `URL;TYPE=ВКонтакте:${contactData.websiteVK}`,
                 `URL;TYPE=Telegram:${contactData.websiteTelegram}`,
                 `NOTE:${contactData.note}`
@@ -175,7 +213,6 @@
                 
                 const a = document.createElement("a");
                 a.href = url;
-                // Чтобы телефон не думал, что это старый файл, добавим время в имя файла
                 a.download = "Екатерина_Костырева_" + Date.now() + ".vcf"; 
                 document.body.appendChild(a);
                 a.click();
